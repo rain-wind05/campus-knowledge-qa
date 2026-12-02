@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: campus-kb
+  datasource:
+    url: ${CAMPUS_KB_DB_URL:jdbc:mysql://localhost:3306/campus_kb?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&useSSL=false}
+    username: ${CAMPUS_KB_DB_USER:root}
+    password: ${CAMPUS_KB_DB_PASSWORD:}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+    open-in-view: false
+
+server:
+  port: 8080
+
+logging:
+  level:
+    com.campus.kb: INFO
